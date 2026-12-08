@@ -30,6 +30,8 @@ dist/
 | Atendimento | "Piquete 24h" (cartão HYS) |
 | Telefone / WhatsApp | (43) 99150-3695 (`wa.me/5543991503695`) |
 | Endereço | Rua Waldomiro Batista de Araújo, 576, Jardim das Palmeiras, Londrina - PR, 86083-580 |
+| Área de atendimento | Londrina, Cambé, Rolândia e Ibiporã (informado pelo cliente em 08/12/2026) |
+| E-mail | hsdesentupimentos@gmail.com (informado pelo cliente em 08/12/2026) |
 | Slogan | "Entupiu aí? Não se desespere. Nós temos a solução para o seu problema." |
 
 ## Confirmar com o cliente
