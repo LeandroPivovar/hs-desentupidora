@@ -35,6 +35,9 @@
         (bairro ? "\nBairro: " + bairro : "") +
         "\nServiço: " + servico +
         (msg ? "\n" + msg : "");
+      // Conversão do formulário: o GTM escuta o evento "whatsapp_click" (sem dados pessoais).
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "whatsapp_click", whatsapp_location: "formulario" });
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   }
