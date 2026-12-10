@@ -3,6 +3,21 @@
 
   var WA = "5543991503695";
 
+  // Conversão "Clique WhatsApp" do Google Ads (tag AW-18623762458 no <head>).
+  function reportWhatsAppConversion() {
+    if (typeof gtag === "function") {
+      gtag("event", "conversion", {
+        send_to: "AW-18623762458/wEGNCPiRgskdEJqgwLBF"
+      });
+    }
+  }
+
+  // Todos os botões/links que apontam para wa.me
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (link) reportWhatsAppConversion();
+  });
+
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = new Date().getFullYear();
 
@@ -38,6 +53,7 @@
       // Conversão do formulário: o GTM escuta o evento "whatsapp_click" (sem dados pessoais).
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: "whatsapp_click", whatsapp_location: "formulario" });
+      reportWhatsAppConversion();
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   }
