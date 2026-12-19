@@ -5,5 +5,17 @@
   "installCommand": "",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/desentupimento/londrina",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/desentupimento",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }

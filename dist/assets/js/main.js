@@ -12,10 +12,24 @@
     }
   }
 
-  // Todos os botões/links que apontam para wa.me
+  // Cliques de contato: a conversão do WhatsApp vai direto para o Google Ads (gtag acima);
+  // os eventos "whatsapp_click" e "phone_click" ficam no dataLayer para o Tag Manager usar, se precisar.
+  function contactLocation(link) {
+    if (link.classList.contains("wa-float") || link.closest(".wa-float")) return "flutuante";
+    var sec = link.closest("section, header, footer, [id]");
+    return sec ? (sec.id || sec.classList[0] || sec.tagName.toLowerCase()) : "pagina";
+  }
   document.addEventListener("click", function (e) {
-    var link = e.target.closest && e.target.closest('a[href*="wa.me"]');
-    if (link) reportWhatsAppConversion();
+    if (!e.target.closest) return;
+    var wa = e.target.closest('a[href*="wa.me"]');
+    var tel = e.target.closest('a[href^="tel:"]');
+    window.dataLayer = window.dataLayer || [];
+    if (wa) {
+      window.dataLayer.push({ event: "whatsapp_click", whatsapp_location: contactLocation(wa) });
+      reportWhatsAppConversion();
+    } else if (tel) {
+      window.dataLayer.push({ event: "phone_click", phone_location: contactLocation(tel) });
+    }
   });
 
   var ano = document.getElementById("ano");
