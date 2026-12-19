@@ -12,7 +12,16 @@
     }
   }
 
-  // Cliques de contato: a conversão do WhatsApp vai direto para o Google Ads (gtag acima);
+  // Conversão "Clique Ligar no site" do Google Ads (botões tel:).
+  function reportPhoneConversion() {
+    if (typeof gtag === "function") {
+      gtag("event", "conversion", {
+        send_to: "AW-18623762458/jkuACKi0jNAdEJqgwLBF"
+      });
+    }
+  }
+
+  // Cliques de contato: as conversões de WhatsApp e ligação vão direto para o Google Ads (gtag acima);
   // os eventos "whatsapp_click" e "phone_click" ficam no dataLayer para o Tag Manager usar, se precisar.
   function contactLocation(link) {
     if (link.classList.contains("wa-float") || link.closest(".wa-float")) return "flutuante";
@@ -29,6 +38,7 @@
       reportWhatsAppConversion();
     } else if (tel) {
       window.dataLayer.push({ event: "phone_click", phone_location: contactLocation(tel) });
+      reportPhoneConversion();
     }
   });
 
